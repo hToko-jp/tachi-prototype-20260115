@@ -1,0 +1,155 @@
+:root {
+    /* Default (Theme C: Modern Dark) */
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #10b981;
+    --text-secondary: #f0f0f0;
+    --accent: #334155;
+    --btn-hover: #10b981;
+    --chart-text: #f0f0f0;
+    --chart-grid: rgba(255, 255, 255, 0.1);
+}
+
+body.theme-a {
+    /* Plan A: Clean & Academic (Light) */
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --text-primary: #4f46e5;
+    --text-secondary: #334155;
+    --accent: #e2e8f0;
+    --btn-hover: #4f46e5;
+    --chart-text: #334155;
+    --chart-grid: rgba(0, 0, 0, 0.1);
+}
+
+body.theme-b {
+    /* Plan B: Natural & Soft (Nature) */
+    --bg-color: #f0f4f0;
+    --card-bg: #ffffff;
+    --text-primary: #556b2f;
+    --text-secondary: #4a4a4a;
+    --accent: #dce3dc;
+    --btn-hover: #556b2f;
+    --chart-text: #4a4a4a;
+    --chart-grid: rgba(0, 0, 0, 0.05);
+}
+
+body.theme-c {
+    /* Explicit Plan C (Same as root) */
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #10b981;
+    --text-secondary: #f0f0f0;
+    --accent: #334155;
+    --btn-hover: #10b981;
+    --chart-text: #f0f0f0;
+    --chart-grid: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-secondary);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    height: 100vh;
+    overflow: hidden;
+    /* Prevent body scroll */
+}
+
+.container {
+    max-width: 1000px;
+    width: 95%;
+    height: 100vh;
+    padding: 1rem 0;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    margin-bottom: 0.5rem;
+}
+
+header h1 {
+    color: var(--text-primary);
+    margin: 0 0 0.2rem 0;
+    font-size: 1.5rem;
+}
+
+header p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.theme-switch {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+}
+
+.theme-switch select {
+    padding: 2px 5px;
+    border-radius: 4px;
+    background-color: var(--card-bg);
+    color: var(--text-secondary);
+    border: 1px solid var(--accent);
+    cursor: pointer;
+}
+
+.controls {
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+button {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: var(--btn-hover);
+    transform: translateY(-2px);
+}
+
+button.active {
+    background-color: var(--btn-hover);
+    box-shadow: 0 0 10px var(--text-primary);
+    font-weight: bold;
+}
+
+.chart-container {
+    background-color: var(--card-bg);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    position: relative;
+    flex: 1;
+    /* Grow to fill available space */
+    min-height: 0;
+    /* Important for flex child to shrink properly */
+    width: 100%;
+}
+
+@media (max-width: 600px) {
+    .controls {
+        flex-direction: column;
+    }
+
+    .chart-container {
+        height: 50vh;
+    }
+}

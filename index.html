@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>健康診断データ可視化</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>健康診断データ分析</h1>
+            <p>学年・男女別の傾向をグラフで確認できます</p>
+            <div class="theme-switch">
+                <label for="theme-select">デザインテーマ:</label>
+                <select id="theme-select" onchange="setTheme(this.value)">
+                    <option value="theme-c">プランC: ミッドナイト・エメラルド (Default Dark)</option>
+                    <option value="theme-a">プランA: クリーン＆アカデミック (Light)</option>
+                    <option value="theme-b">プランB: ナチュラル＆ソフト (Nature)</option>
+                </select>
+            </div>
+        </header>
+
+        <div class="controls">
+            <button id="btn-grade" class="active" onclick="switchView('grade')">学年別平均</button>
+            <button id="btn-gender" onclick="switchView('gender')">男女別分布</button>
+            <button id="btn-scatter" onclick="switchView('scatter')">身長・体重相関</button>
+            <button id="btn-rohrer" onclick="switchView('rohrer')">体格区分 (ローレル指数)</button>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="mainChart"></canvas>
+        </div>
+    </div>
+
+    <script src="web_data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
